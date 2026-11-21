@@ -1,0 +1,99 @@
+/* Cakes by Lady — admin area, black & gold to match the public site (luxe.css). */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@400;500&display=swap');
+
+:root{
+  --black:#050505; --char:#0f0e0c; --card:#161410; --line:#3a3120;
+  --gold:#d4af37; --gold-hi:#f3dc8f; --gold-lo:#9c7a22; --ivory:#f4ecd8; --mute:#b8ad92;
+  --rose:#ffc9ef; --rose-hi:#ffdcf5;
+  /* old names used by the admin pages, remapped to the theme */
+  --pink:#3a3120; --aqua:#d4af37; --ice:#1b1812; --ink:#f4ecd8;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+  --foil:linear-gradient(135deg,#f3dc8f 0%,#d4af37 45%,#a9812a 100%);
+}
+html,body.admin{background:var(--black)}
+body.admin{color:var(--ivory);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+.admin a{color:var(--gold-hi)}
+.admin :focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.admin h1,.admin h2,.admin h3,.admin h4{font-family:var(--serif);font-style:normal;font-weight:500;color:var(--gold-hi);line-height:1.15}
+.admin h1{font-size:clamp(2.4rem,5vw,3.4rem);margin-top:1rem}
+.admin h2{font-size:1.9rem}
+.admin p,.admin li,.admin label,.admin small,.admin td{color:var(--ivory)}
+.admin small{color:var(--mute)}
+.admin hr{border:0;border-top:1px solid var(--line)}
+.admin ::selection{background:var(--gold);color:#000}
+
+/* header */
+.admin .adm{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;min-height:70px;padding:.6rem 4vw;background:rgba(5,5,5,.92);border-bottom:1px solid var(--gold-lo);backdrop-filter:blur(12px)}
+.admin .adm nav{display:flex;flex-wrap:wrap;gap:.3rem}
+.admin .adm nav a{font:400 .95rem var(--sans);letter-spacing:.06em;color:var(--ivory);text-decoration:none;padding:.5rem .95rem;border-radius:999px;border:1px solid transparent;transition:color .2s,border-color .2s,background .2s}
+.admin .adm nav a:hover{color:var(--gold-hi);border-color:var(--line);background:rgba(212,175,55,.08)}
+.admin .adm form{margin:0}
+
+.admin main.wrap{max-width:1000px;margin:0 auto;padding:2rem 5vw 4rem}
+
+/* panels */
+.admin .card,.admin .tile,.admin .narrow{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.5rem;margin:1.5rem 0;color:var(--ivory)}
+.admin .narrow{max-width:420px;margin:3rem auto}
+.admin .card:hover{border-color:var(--gold-lo)}
+.admin .item.hidden,.admin .card.hidden{opacity:.55}
+
+/* forms */
+.admin label{display:block;margin:.8rem 0;font-weight:500}.admin .chk{font-weight:400}
+.admin input:not([type=checkbox]):not([type=radio]),.admin textarea,.admin select{display:block;width:100%;font:inherit;padding:.65rem .85rem;margin-top:.3rem;background:var(--char);color:var(--ivory);border:1px solid var(--line);border-radius:12px}
+.admin input:focus,.admin textarea:focus,.admin select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+.admin input::placeholder,.admin textarea::placeholder{color:#7d745f}
+.admin input[type=checkbox],.admin input[type=radio]{accent-color:var(--gold)}
+.admin input[type=file]::file-selector-button{font:500 .8rem var(--sans);letter-spacing:.06em;text-transform:uppercase;background:var(--rose);color:#111;border:0;border-radius:999px;padding:.45rem 1rem;margin-right:.8rem;cursor:pointer}
+.admin option{background:var(--char);color:var(--ivory)}
+
+/* buttons: gold for main actions, pink for small/secondary ones */
+.admin .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font:500 .9rem var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#0a0a0a;background:var(--foil);border:1px solid var(--gold-hi);border-radius:999px;padding:.7rem 1.9rem;margin-top:.5rem;cursor:pointer;box-shadow:0 6px 22px rgba(212,175,55,.18),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s,filter .2s,box-shadow .2s}
+.admin .btn:hover{transform:translateY(-2px);filter:brightness(1.07);color:#000}
+.admin .btn.sm,.admin .btn.pink,.admin .adm .btn{background:var(--rose);border-color:var(--rose-hi);color:#111;box-shadow:0 6px 18px rgba(255,201,239,.15)}
+.admin .btn.sm:hover,.admin .btn.pink:hover,.admin .adm .btn:hover{background:var(--rose-hi)}
+.admin .btn.sm{padding:.35rem 1rem;font-size:.75rem}
+.admin .btn.danger{background:transparent;color:#ff9b9b;border:1px solid #a55;box-shadow:none}
+.admin .btn.danger:hover{background:rgba(160,40,40,.3);color:#fff}
+.admin .item .btn{margin:.2rem .2rem 0 0}
+
+/* gallery grid & rows */
+.admin .grid,.admin .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.admin .item img{aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.admin .row{display:flex;gap:.8rem;align-items:center;justify-content:space-between;margin:.4rem 0}.admin .row input{margin:0}
+
+/* tables */
+.admin table{width:100%;border-collapse:collapse;color:var(--ivory)}
+.admin th{font:500 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-align:left;border-bottom:1px solid var(--gold-lo);padding:.6rem .5rem}
+.admin td{border-bottom:1px solid var(--line);padding:.6rem .5rem;vertical-align:middle}
+
+/* messages */
+.admin .flash{background:rgba(212,175,55,.1);border:1px solid var(--gold-lo);color:var(--ivory);border-radius:12px;padding:.7rem 1rem}
+.admin .flash.err{background:rgba(160,40,40,.25);border-color:#a55;color:#fff}
+.admin .pill{background:rgba(255,201,239,.12);color:var(--rose);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem}
+
+/* lesson planner tabs (lessons.php has its own white styles) */
+.admin .lp-tabs a{background:transparent;color:var(--ivory);border:1px solid var(--line)}
+.admin .lp-tabs a:hover{border-color:var(--gold)}
+.admin .lp-tabs a.on{background:var(--rose);color:#111;border-color:var(--rose-hi)}
+
+.admin .logo img{border-radius:50%;box-shadow:0 0 0 1px var(--gold-lo)}
+
+/* dashboard tiles */
+.admin .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin:1.5rem 0}
+.admin a.tile{display:flex;flex-direction:column;gap:.2rem;padding:1.1rem 1.2rem;margin:0;text-decoration:none;color:var(--ivory);background:var(--card);border:1px solid var(--line);border-radius:16px;transition:border-color .2s,transform .15s}
+.admin a.tile:hover{border-color:var(--gold);transform:translateY(-2px)}
+.admin a.tile b{font:500 2.2rem/1 var(--serif);color:var(--gold-hi)}
+.admin a.tile span{font-size:.92rem;color:var(--mute)}
+.admin a.tile.warn{border-color:var(--rose)}.admin a.tile.warn b{color:var(--rose)}
+.admin a.tile.good{border-color:var(--gold)}
+.admin .card .btn{margin:.3rem .3rem 0 0}
+
+/* login page */
+.admin .narrow{max-width:440px;margin:4rem auto;padding:2.4rem 2rem;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(212,175,55,.08)}
+.admin .narrow img.logo{display:block;width:140px;height:140px;margin:0 auto 1.2rem;border-radius:50%;box-shadow:0 0 0 1px var(--gold-lo),0 0 30px rgba(212,175,55,.15)}
+.admin .narrow h1{margin:0 0 .3rem;font-size:2.6rem}
+.admin .narrow>p{color:var(--mute)}
+.admin .narrow label{text-align:left}
+.admin .narrow .btn,.admin .narrow .btn.pink{width:100%;margin-top:1.2rem;background:var(--foil);border-color:var(--gold-hi);color:#0a0a0a;font-size:.95rem;padding:.8rem 1rem}
+.admin .narrow a{color:var(--gold-hi)}
+.prose{max-width:760px;margin:0 auto;padding:3rem 5vw}

@@ -1,0 +1,7 @@
+# Secrets: keep these only on the web host
+includes/config.php
+includes/stripe_config.php
+# Backups and bundles
+*.zip
+.DS_Store
+error_log
