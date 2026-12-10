@@ -34,7 +34,7 @@ admin_head('Pages & details'); ?>
 <?php endforeach; ?>
 <form method="post" class="card"><?= csrf_field() ?><input type="hidden" name="action" value="settings"><h2>Contact &amp; social links</h2>
 <?php foreach ($keys as $k): ?><label><?= e(ucfirst($k)) ?><input name="s[<?= $k ?>]" value="<?= e(setting($k)) ?>"></label><?php endforeach; ?>
-<p><small>Social links must start with https://</small></p><button class="btn">Save details</button></form>
+<p><small>Social links must start with https://. More platforms, and auto-posting, are on the <a href="social.php">Social media</a> page.</small></p><button class="btn">Save details</button></form>
 <form method="post" class="card"><?= csrf_field() ?><input type="hidden" name="action" value="hours"><h2>Opening hours</h2>
 <?php foreach (db()->query('SELECT * FROM opening_hours ORDER BY sort_order') as $h): ?>
 <div class="row"><input name="h[<?= (int)$h['id'] ?>][label]" value="<?= e($h['label']) ?>" aria-label="Days"><input name="h[<?= (int)$h['id'] ?>][hours]" value="<?= e($h['hours']) ?>" aria-label="Hours"></div><?php endforeach; ?>

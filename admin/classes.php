@@ -1,5 +1,6 @@
 <?php
 require '../includes/auth.php'; require_admin();
+require_once '../includes/social_lib.php';
 $T = ['events', 'class_types', 'venues'];
 $hints = [
   'Public liability insurance' => 'e.g. Insured with [provider], £[amount] public liability cover',
@@ -28,7 +29,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       else {
         db()->prepare('INSERT INTO events (title,event_date,start_time,end_time,location,audience,price,spaces,description) VALUES (?,?,?,?,?,?,?,?,?)')
           ->execute([f('title',120), f('event_date',10), tm(f('start_time',5)), tm(f('end_time',5)), f('location',160), f('audience',80), f('price',30), f('spaces',4) !== '' ? (int)f('spaces',4) : null, f('description',600)]);
-        flash('Event added. It is live on the Classes page.');
+        $soc = '';
+        if (!empty($_POST['share_social'])) {
+          $when = date('l j F', strtotime(f('event_date', 10))) . (tm(f('start_time', 5)) ? ', ' . f('start_time', 5) : '');
+          $soc = ck_soc_share('event', f('title', 120), trim(f('title', 120) . "\n" . $when . (f('location', 160) !== '' ? ' at ' . f('location', 160) : '') . (f('price', 30) !== '' ? ' · ' . f('price', 30) : '') . "\n\n" . f('description', 600)), 'classes.php');
+        }
+        flash('Event added. It is live on the Classes page.' . ($soc !== '' ? ' ' . $soc : ''));
       }
     } elseif ($a === 'add' && $t === 'class_types') {
       if (f('title') === '') { flash('A class needs a title.'); }
@@ -75,7 +81,7 @@ foreach ($bk as $b): ?>
   <label>Start time<input type="time" name="start_time"></label><label>End time<input type="time" name="end_time"></label>
   <label>Location<input name="location" maxlength="160"></label><label>Who it is for<input name="audience" maxlength="80"></label>
   <label>Price (for example £12.00 per child)<input name="price" maxlength="30"></label><label>Spaces<input type="number" name="spaces" min="0"></label>
-  <label>Description<textarea name="description" rows="3" maxlength="600"></textarea></label><button class="btn">Add event</button></form>
+  <label>Description<textarea name="description" rows="3" maxlength="600"></textarea></label><?= ck_soc_checkbox('events') ?><button class="btn">Add event</button></form>
 <?php foreach (rows('SELECT * FROM events ORDER BY event_date DESC, start_time') as $r): ?>
 <div class="card<?= $r['visible'] ? '' : ' hidden' ?>"><p><strong><?= e($r['title']) ?></strong><br><small><?= e($r['event_date']) ?> · <?= e(substr((string)$r['start_time'],0,5)) ?> · <?= e($r['location']) ?> · <?= e($r['price']) ?><?= $r['visible'] ? '' : ' · Hidden' ?></small></p><?php ctl('events', $r); ?></div>
 <?php endforeach; ?>

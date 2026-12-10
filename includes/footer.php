@@ -5,6 +5,8 @@ $ig = setting('instagram') ?: 'https://www.instagram.com/cakesbylady/';
 $fb = setting('facebook');
 $tt = setting('tiktok');
 $li = setting('linkedin');
+$xx = setting('x');
+$yt = setting('youtube');
 ?>
 <footer class="lx-foot" id="contact">
   <div class="lx-wrap">
@@ -17,6 +19,8 @@ $li = setting('linkedin');
         <?php if ($fb): ?><a href="<?= e($fb) ?>" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5v4h3v7h4v-7h3l1-4h-4V7.5c0-.3.2-.5.5-.5H15z"/></svg></a><?php endif; ?>
         <?php if ($tt): ?><a href="<?= e($tt) ?>" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.4 1.8 4 4 4.2v3.2c-1.5 0-2.8-.4-4-1.2v6.3a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.3a2.8 2.8 0 1 0 1.8 2.6V3z"/></svg></a><?php endif; ?>
         <?php if ($li): ?><a href="<?= e($li) ?>" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2.2"/><path d="M10 9h4v2c.8-1.4 2.2-2.4 4.2-2.4C21 8.6 22 10.5 22 13.5V21h-4v-6.5c0-1.6-.5-2.5-1.8-2.5S14 13 14 14.6V21h-4z"/></svg></a><?php endif; ?>
+        <?php if ($xx): ?><a href="<?= e($xx) ?>" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.3l-7.2 8.2L22.4 21h-6.6l-5.2-6.8L4.7 21H1.4l7.7-8.8L1 3h6.8l4.7 6.2zm-1.2 16h1.8L7.3 4.9H5.4z"/></svg></a><?php endif; ?>
+        <?php if ($yt): ?><a href="<?= e($yt) ?>" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15.1V8.9l5.2 3.1z"/></svg></a><?php endif; ?>
       </div>
     </div>
 

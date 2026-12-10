@@ -9,3 +9,15 @@ PHP + MySQL website for Cakes by Lady (black & gold rebuild): homepage, gallery,
 4. Open `check.php` to confirm everything is filled in.
 
 `config.php` and `stripe_config.php` are in `.gitignore`, so the real passwords and keys never go to GitHub. See `README-CAKES-BY-LADY.txt` for what changed in the rebuild.
+
+
+## Social media
+
+Admin > **Social media** links the site to your social pages:
+
+- **Profile links** for the footer icons.
+- **Connect Facebook & Instagram** through Meta's official API (free). New items can post automatically, and **Post now** posts anything else.
+- An optional **automation webhook** (Make, Zapier or Pipedream) for TikTok, X, LinkedIn and others.
+- **Recent posts** shows what went where.
+
+The step-by-step setup guide is the "linking your accounts" link on that page. The Page token is kept on the host (in the database, table social_settings, created automatically) and never in GitHub. The App Secret is used once and not saved.

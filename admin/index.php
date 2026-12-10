@@ -1,5 +1,6 @@
 <?php
 require '../includes/auth.php'; require_admin();
+require_once '../includes/social_lib.php';
 function save_image(array $f): string {
   if ($f['error'] !== UPLOAD_ERR_OK) throw new Exception('Upload failed (code '.$f['error'].'). Try a smaller image.');
   if ($f['size'] > 6*1024*1024) throw new Exception('Image is over 6 MB. Resize it and try again.');
@@ -18,7 +19,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $path = save_image($_FILES['photo'] ?? ['error'=>UPLOAD_ERR_NO_FILE]);
       db()->prepare('INSERT INTO gallery (title,image_path,category,featured) VALUES (?,?,?,?)')
         ->execute([$title, $path, trim($_POST['category'] ?? '') ?: 'Cakes', isset($_POST['featured']) ? 1 : 0]);
-      flash('Photo added. It is live on the site now.');
+      $soc = !empty($_POST['share_social']) ? ck_soc_share('gallery', $title, 'New in the gallery: ' . $title, 'gallery.php', $path) : '';
+      flash('Photo added. It is live on the site now.' . ($soc !== '' ? ' ' . $soc : ''));
     } elseif ($a === 'visible' || $a === 'featured') {
       $col = $a; db()->prepare("UPDATE gallery SET $col = 1 - $col WHERE id=?")->execute([$id]); flash('Updated.');
     } elseif ($a === 'delete') {
@@ -39,6 +41,7 @@ admin_head('Photos'); ?>
 <label>Category<input name="category" list="cats" placeholder="Cakes" maxlength="60"></label>
 <datalist id="cats"><?php foreach (db()->query('SELECT DISTINCT category FROM gallery') as $c) echo '<option value="'.e($c['category']).'">'; ?></datalist>
 <label class="chk"><input type="checkbox" name="featured"> Show on the homepage</label>
+<?= ck_soc_checkbox('gallery') ?>
 <button class="btn">Upload</button></form>
 <div class="grid">
 <?php foreach ($rows as $r): ?>

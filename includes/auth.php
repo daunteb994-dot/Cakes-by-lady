@@ -21,7 +21,7 @@ function admin_head(string $t): void { $f = flash(); ?>
 <link rel="apple-touch-icon" href="/uploads/cakes-by-lady-logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Lora:wght@400;600&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/admin.css?v=2"></head><body class="admin">
-<?php if (is_admin()): ?><header class="top adm"><nav><a href="index.php">Photos</a><a href="content.php">Pages &amp; details</a><a href="shop.php">Shop &amp; requests</a><a href="classes.php">Classes &amp; events</a><a href="finance.php">Finances</a><a href="../index.php" target="_blank">View site</a></nav>
+<?php if (is_admin()): ?><header class="top adm"><nav><a href="index.php">Photos</a><a href="content.php">Pages &amp; details</a><a href="shop.php">Shop &amp; requests</a><a href="classes.php">Classes &amp; events</a><a href="finance.php">Finances</a><a href="social.php">Social media</a><a href="../index.php" target="_blank">View site</a></nav>
 <form method="post" action="logout.php"><?= csrf_field() ?><button class="btn sm">Log out</button></form></header><?php endif; ?>
 <main class="wrap"><?php if ($f): ?><p class="flash" role="status"><?= e($f) ?></p><?php endif;
 }

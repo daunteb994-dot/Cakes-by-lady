@@ -2,6 +2,7 @@
 <?php
 require_once __DIR__ . '/../includes/cart_lib.php';
 require_admin();
+require_once __DIR__ . '/../includes/social_lib.php';
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
@@ -421,8 +422,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             $form['allergen_checked'],
                         ]);
 
+                        $soc = '';
+                        if (!empty($_POST['share_social']) && (int)$form['visible'] === 1) {
+                            $soc = ck_soc_share(
+                                'product',
+                                $form['name'],
+                                trim('New in the shop: ' . $form['name'] . ' · ' . ck_product_money($pricePence) . "\n\n" . $form['description']),
+                                'shop.php',
+                                (string)$form['image_path']
+                            );
+                        }
                         $_SESSION['products_flash'] =
-                            'Product added successfully.';
+                            'Product added successfully.' . ($soc !== '' ? ' ' . $soc : '');
                     }
 
                     ck_product_redirect();
@@ -757,6 +768,8 @@ admin_head('Products');
                 Ingredients and allergen information have been checked
             </label>
         </p>
+
+        <?php if ((int)$form['id'] === 0): ?><p><?= ck_soc_checkbox('products') ?></p><?php endif; ?>
 
         <p>
             <button type="submit" class="btn">
