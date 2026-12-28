@@ -1,5 +1,7 @@
 # Cakes by Lady
 
+Built by Daunte Barchan ([Diagos Sites](https://diagos-sites.com)).
+
 PHP + MySQL website for Cakes by Lady (black & gold rebuild): homepage, gallery, classes, shop with Stripe checkout, installable app (PWA), and an admin area at `/admin` including finance. Hosted on InfinityFree.
 
 ## Setting up on a host
